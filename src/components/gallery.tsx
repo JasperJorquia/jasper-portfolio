@@ -25,36 +25,34 @@ export function Gallery({
   };
   const step = (d: number) => setIndex((i) => (i + d + pictures.length) % pictures.length);
   const current = pictures[index];
-  // Three columns on wide screens only when the photos fill the rows evenly.
-  const threeColumns = pictures.length % 3 === 0 || pictures.length > 6;
 
   return (
     <>
-      <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 ${threeColumns ? "xl:grid-cols-3" : ""}`}>
+      <ul className="grid grid-cols-2 gap-3 sm:gap-4 md:grid-cols-4">
         {pictures.map((pic, i) => (
           <li key={pic.caption} className="rise" style={{ "--i": i + 1 } as React.CSSProperties}>
             <button
               type="button"
               onClick={() => open(i)}
-              className="card card-hover group flex h-full w-full flex-col overflow-hidden p-2 text-left"
+              className="card card-hover group flex h-full w-full flex-col overflow-hidden p-1.5 text-left"
             >
-              <span className="relative block aspect-[4/3] overflow-hidden rounded-xl">
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-lg">
                 <span className="absolute inset-0 transition duration-500 group-hover:scale-105">{fills[i]}</span>
-                <span className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
-                  <NotebookIcon size={15} weight="fill" aria-hidden />
+                <span className="absolute top-2 right-2 grid size-7 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <NotebookIcon size={13} weight="fill" aria-hidden />
                 </span>
               </span>
-              <span className="flex flex-1 flex-col gap-1 px-2 pt-3 pb-1.5">
-                <span className="text-[16px] leading-snug font-semibold">{pic.caption}</span>
-                <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-muted">
+              <span className="flex flex-1 flex-col gap-1 px-1.5 pt-2.5 pb-1">
+                <span className="text-[14px] leading-snug font-semibold">{pic.caption}</span>
+                <span className="flex flex-col gap-0.5 text-[12px] text-muted">
                   {pic.date && (
                     <span className="inline-flex items-center gap-1">
-                      <CalendarBlankIcon size={13} weight="bold" aria-hidden /> {pic.date}
+                      <CalendarBlankIcon size={12} weight="bold" aria-hidden className="shrink-0" /> {pic.date}
                     </span>
                   )}
                   {pic.place && (
                     <span className="inline-flex items-center gap-1">
-                      <MapPinIcon size={13} weight="fill" aria-hidden /> {pic.place}
+                      <MapPinIcon size={12} weight="fill" aria-hidden className="shrink-0" /> <span className="truncate">{pic.place}</span>
                     </span>
                   )}
                 </span>

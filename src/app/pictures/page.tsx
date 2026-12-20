@@ -18,7 +18,7 @@ export default function PicturesPage() {
         <Gallery
           pictures={pictures}
           fills={pictures.map((pic) => (
-            <PictureFill key={pic.caption} picture={pic} sizes="(min-width: 1280px) 40vw, (min-width: 640px) 45vw, 95vw" />
+            <PictureFill key={pic.caption} picture={pic} sizes="(min-width: 768px) 22vw, 48vw" />
           ))}
           views={pictures.map((pic) => (
             <PictureFill key={pic.caption} picture={pic} fit="contain" sizes="(min-width: 768px) 38rem, 94vw" />
