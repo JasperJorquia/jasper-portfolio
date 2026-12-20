@@ -42,6 +42,8 @@ const nextConfig: NextConfig = {
   partialPrefetching: true,
   // Don't advertise the framework in every response.
   poweredByHeader: false,
+  // Hide the floating "N" badge in development. Errors still pop up when they happen.
+  devIndicators: false,
   async headers() {
     return [{ source: "/(.*)", headers: securityHeaders }];
   },

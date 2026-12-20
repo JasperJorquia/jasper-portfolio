@@ -139,8 +139,8 @@ export type Picture = {
   story?: string;
   image?: string;
   hue: number;
-  /** Taller tiles make the gallery feel less like a grid. */
-  tall?: boolean;
+  /** Which part of the photo stays in view when it's cropped to a tile, e.g. "center 75%". */
+  focus?: string;
 };
 
 export const pictures: Picture[] = [
@@ -158,8 +158,8 @@ export const pictures: Picture[] = [
     place: "Poblacion District, Davao City",
     date: "November 25, 2026",
     image: "/images/pictures/pldt-vitro-visit.jpg",
+    focus: "center 80%",
     hue: 0,
-    tall: true,
     story:
       "At PLDT Vitro Inc., classroom lessons on networking and uptime came to life: physical security, backup power, cooling and carrier-grade fiber.\n\nMy takeaway: reliable software depends as much on resilient infrastructure and monitoring as it does on clean code.",
   },
@@ -168,8 +168,8 @@ export const pictures: Picture[] = [
     place: "Buhangin, Davao City",
     date: "November 25, 2026",
     image: "/images/pictures/jairosoft-visit.jpg",
+    focus: "center 62%",
     hue: 222,
-    tall: true,
     story:
       "We saw how a professional software team plans, builds, tests and ships client work across sprints, and what companies expect from IT interns and junior developers.\n\nThe lesson: master the fundamentals (clean TypeScript, solid databases, clear communication) and stay open to AI-assisted tools.",
   },

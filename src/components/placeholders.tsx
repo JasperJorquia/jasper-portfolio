@@ -71,6 +71,7 @@ export function PictureFill({
         fill
         sizes={sizes}
         className={fit === "cover" ? "object-cover" : "object-contain"}
+        style={fit === "cover" && picture.focus ? { objectPosition: picture.focus } : undefined}
       />
     );
   }

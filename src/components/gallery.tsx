@@ -4,7 +4,7 @@ import { useRef, useState } from "react";
 import { CalendarBlankIcon, CaretLeftIcon, CaretRightIcon, MapPinIcon, NotebookIcon, XIcon } from "@phosphor-icons/react";
 import type { Picture } from "@/data/profile";
 
-/** Masonry photo grid; clicking a photo opens it with its journal entry and prev/next. */
+/** Even photo grid, every tile the same size; clicking one opens its journal entry with prev/next. */
 export function Gallery({
   pictures,
   fills,
@@ -25,31 +25,39 @@ export function Gallery({
   };
   const step = (d: number) => setIndex((i) => (i + d + pictures.length) % pictures.length);
   const current = pictures[index];
+  // Three columns on wide screens only when the photos fill the rows evenly.
+  const threeColumns = pictures.length % 3 === 0 || pictures.length > 6;
 
   return (
     <>
-      <ul className="columns-2 gap-3 sm:gap-4 md:columns-3 xl:columns-4">
+      <ul className={`grid grid-cols-1 gap-4 sm:grid-cols-2 sm:gap-5 ${threeColumns ? "xl:grid-cols-3" : ""}`}>
         {pictures.map((pic, i) => (
-          <li
-            key={pic.caption}
-            className="rise mb-3 break-inside-avoid sm:mb-4"
-            style={{ "--i": i + 1 } as React.CSSProperties}
-          >
+          <li key={pic.caption} className="rise" style={{ "--i": i + 1 } as React.CSSProperties}>
             <button
               type="button"
               onClick={() => open(i)}
-              className="group relative block w-full overflow-hidden rounded-2xl text-left shadow-card ring-1 ring-line"
+              className="card card-hover group flex h-full w-full flex-col overflow-hidden p-2 text-left"
             >
-              <div className={`relative ${pic.tall ? "aspect-[3/4]" : "aspect-[4/3]"} transition duration-500 group-hover:scale-105`}>
-                {fills[i]}
-              </div>
-              <span className="absolute inset-x-0 bottom-0 translate-y-2 bg-linear-to-t from-black/70 to-transparent p-3 pt-10 text-white opacity-0 transition duration-300 group-hover:translate-y-0 group-hover:opacity-100 group-focus-visible:translate-y-0 group-focus-visible:opacity-100">
-                <span className="block text-[14px] font-semibold">{pic.caption}</span>
-                {pic.place && (
-                  <span className="flex items-center gap-1 text-[12px] text-white/80">
-                    <MapPinIcon size={12} weight="fill" aria-hidden /> {pic.place}
-                  </span>
-                )}
+              <span className="relative block aspect-[4/3] overflow-hidden rounded-xl">
+                <span className="absolute inset-0 transition duration-500 group-hover:scale-105">{fills[i]}</span>
+                <span className="absolute top-2.5 right-2.5 grid size-8 place-items-center rounded-full bg-black/55 text-white opacity-0 backdrop-blur transition group-hover:opacity-100 group-focus-visible:opacity-100">
+                  <NotebookIcon size={15} weight="fill" aria-hidden />
+                </span>
+              </span>
+              <span className="flex flex-1 flex-col gap-1 px-2 pt-3 pb-1.5">
+                <span className="text-[16px] leading-snug font-semibold">{pic.caption}</span>
+                <span className="flex flex-wrap items-center gap-x-3 gap-y-0.5 text-[13px] text-muted">
+                  {pic.date && (
+                    <span className="inline-flex items-center gap-1">
+                      <CalendarBlankIcon size={13} weight="bold" aria-hidden /> {pic.date}
+                    </span>
+                  )}
+                  {pic.place && (
+                    <span className="inline-flex items-center gap-1">
+                      <MapPinIcon size={13} weight="fill" aria-hidden /> {pic.place}
+                    </span>
+                  )}
+                </span>
               </span>
             </button>
           </li>

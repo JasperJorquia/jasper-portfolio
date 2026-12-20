@@ -37,7 +37,7 @@ export function Avatar({
     <div
       role="img"
       aria-label={profile.name}
-      className={`relative grid place-items-center overflow-hidden ${rounded} bg-surface-2 font-semibold text-ink ring-1 ring-line ${className}`}
+      className={`relative grid place-items-center overflow-hidden ${rounded} bg-[#0a0a0a] font-semibold text-white ring-1 ring-white/10 ${className}`}
       style={{ width: size, height: size, fontSize: size * 0.36 }}
     >
       <span className="relative tracking-tight">{initials}</span>
