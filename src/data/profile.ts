@@ -8,7 +8,7 @@
 export const profile = {
   name: "Jasper Lim",
   firstName: "Jasper",
-  handle: "@kyaru2",
+  handle: "@kyaru2g",
   /** Your photo. Put it in public/images (e.g. public/images/me.jpg) and set "/images/me.jpg". Empty shows the JL tile. */
   image: "" as string,
   headline: "Learn it. Build it. Ship it.",
